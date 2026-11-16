@@ -11,7 +11,7 @@ python -m platformio device monitor --baud 115200
 
 Run in firmware/ using its environment. Both environments compile, but each binary includes
 exactly one radar decoder. Default is ld2451 for compilation only, not a hardware selection.
-Upload only after reviewing board, wiring and power. No upload has been performed.
+Hai environment radar vẫn là foundation. Demo chỉ đường có environment riêng `ble_navigation_demo`; xem trạng thái upload trong runbook bên dưới.
 
 USB serial startup log only; peripheral pins are unassigned and motor/radar/TFT are never
 activated. Decoders explicitly return NotImplemented and reset output to unavailable/null;
@@ -21,7 +21,7 @@ distance definition, availability and monotonic receipt time. Target IDs are unv
 REST account expiry and server registry status must not disable core warnings. BLE carries
 navigation cue/distance/TTL, binding-scoped config/version, ACK and hardware status metadata,
 not trips or possession challenge. [BLE contract](../contracts/ble-protocol.md) is logical
-proposed v0.2, not implemented. Pending config is not applied; battery remains null until
+có navigation demo v1; logical v0.2/config/diagnostics vẫn proposed. Pending config is not applied; battery remains null until
 measurement hardware is verified. Hợp đồng mới: vibration_enabled=false tắt cơ cấu rung, HUD/risk vẫn chạy.
 Cùng binding không apply version thấp hơn; cùng version/cùng nội dung ACK lại; cùng version/khác
 nội dung lỗi. Binding mới có thiết lập riêng, không so version giữa binding. Chưa triển khai
@@ -37,3 +37,7 @@ then `R:\firmware\.venv\Scripts\python.exe -m platformio run -d R:\firmware -e l
 Remove mapping with `subst R: /D` when done. Do not replace an occupied drive. If interrupted
 esptool postinstall left missing intelhex, installing this project's pinned requirements
 provides the required dependency. No hardware function is verified by compilation.
+
+## Navigation BLE demo — 17/11/2026
+
+Environment `ble_navigation_demo` chỉ build `src/ble_navigation_demo.cpp`, không thay source radar. RX Write With Response, TX Notify; parser/giới hạn nằm trong `include/navigation_wire.hpp`. Không điều khiển peripheral GPIO. [Runbook, APK và bằng chứng thiết bị](../docs/mobile/ble-navigation-demo.md).

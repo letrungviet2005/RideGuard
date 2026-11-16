@@ -19,7 +19,7 @@ Ngày 13/11/2026. Hợp đồng: `contracts/openapi.yaml`, không phải propose
   trong noBackupFilesDir; không ghi password/access token. Backup/device transfer bị loại trừ.
 
 Foundation cũ được thay bằng giao diện ứng dụng; không còn đưa “Hành trình” vào MVP.
-Không xin quyền Bluetooth/location và không có màn hình ADMIN.
+Không có màn hình ADMIN. Bổ sung17/11: màn BLE demo độc lập REST có quyền Nearby devices (Android12+) hoặc location chỉ để scan (Android cũ); không xin vị trí Maps.
 
 ## Phiên và điều hướng
 
@@ -68,3 +68,7 @@ Forgot/reset đã có UI/request, chưa xác minh gửi/nhận mail trong lượ
 BLE/ESP32/cảm biến/AI/GPS không thuộc lần triển khai này.
 
 Xem [kết quả kiểm chứng](verification-2026-11-13.md).
+
+## BLE navigation demo — 17/11/2026
+
+`navigation/NavigationProtocol.kt`: kiểu NavigationInstruction, codec và state machine ACK/timeout thuần Kotlin. `NavigationBleClient`: scanner/GATT, service discovery, CCCD readiness, một lệnh đang chờ, bỏ callback GATT cũ, disconnect khi timeout/rời foreground. `NavigationBleScreen`: quyền, chọn bo, nguồn thử; mở từ login/restoring hoặc Devices/detail, không qua guard REST và không đọc dữ liệu tài khoản. Lifecycle màn demo đóng connection khi xoay/rời màn/nền; không chạy background navigation. Không tích hợp Maps SDK hoặc backend config ACK. [Runbook](ble-navigation-demo.md).

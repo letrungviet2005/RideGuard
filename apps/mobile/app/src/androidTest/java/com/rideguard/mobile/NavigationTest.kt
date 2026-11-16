@@ -45,6 +45,16 @@ class NavigationTest {
         rule.setContent { RideGuardApp(vm) }
     }
     @After fun clean() { if (::vm.isInitialized) rule.runOnUiThread { vm.viewModelScope.cancel() } }
+    @Test fun bluetoothDemoIsAvailableWithoutLogin() {
+        setup(); rule.waitUntil(5000) { vm.identity.value.phase == Phase.ANONYMOUS }
+        rule.onNodeWithText("Kết nối Bluetooth").performScrollTo().performClick()
+        rule.onNodeWithText("Quét gương").assertIsDisplayed()
+        rule.onNodeWithText("Rẽ trái · 50 m").performScrollTo().assertIsNotEnabled()
+        rule.onNodeWithText("Chưa gửi chỉ dẫn").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag("main-navigation").assertDoesNotExist()
+        rule.onNodeWithText("Quay lại RideGuard").performScrollTo().performClick()
+        rule.onNode(hasText("Đăng nhập") and hasClickAction()).performScrollTo().assertIsDisplayed()
+    }
     @Test fun anonymousLoginAndLogoutSwitchNavigation() {
         setup(); rule.waitUntil(5000) { vm.identity.value.phase == Phase.ANONYMOUS }
         rule.onNodeWithTag("main-navigation").assertDoesNotExist()

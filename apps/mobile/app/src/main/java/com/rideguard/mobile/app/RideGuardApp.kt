@@ -10,6 +10,8 @@ import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.rideguard.mobile.navigation.NavigationBleScreen
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -27,10 +29,14 @@ import com.rideguard.mobile.shared.ui.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun RideGuardApp(vm: RideGuardViewModel) {
     val identity by vm.identity.collectAsStateWithLifecycle()
+    var bluetooth by rememberSaveable { mutableStateOf(false) }
     RideGuardTheme {
-        if (identity.phase == Phase.RESTORING) {
+        if (bluetooth) {
+            NavigationBleScreen { bluetooth = false }
+        } else if (identity.phase == Phase.RESTORING) {
             Surface(Modifier.fillMaxSize()) { Column(Modifier.safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 CircularProgressIndicator(); Text(stringResource(R.string.restoring), Modifier.padding(24.dp))
+                OutlinedButton(onClick = { bluetooth = true }) { Text("Kết nối Bluetooth · không cần tài khoản") }
             } }
         } else {
             val screen = allowedScreen(identity, vm.screen)
@@ -47,6 +53,9 @@ import com.rideguard.mobile.shared.ui.*
             }) { padding ->
                 key(identity.epoch, screen, vm.selectedId) {
                     Column(Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        if (isAuth(screen) || screen == Screen.DEVICES || screen == Screen.DEVICE) {
+                            OutlinedButton(onClick = { bluetooth = true }) { Text("Kết nối Bluetooth") }
+                        }
                         if (isAuth(screen)) {
                             Text(stringResource(R.string.tagline), style = MaterialTheme.typography.headlineMedium)
                             Text(stringResource(R.string.scope), style = MaterialTheme.typography.bodyMedium)

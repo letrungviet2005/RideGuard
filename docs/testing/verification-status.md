@@ -1,5 +1,15 @@
 # Verification status
 
+## 2026-11-17 — BLE navigation demo
+
+Android build APK/debug instrumentation APK và lint đạt (0 errors,9 warnings);
+26 JVM test đạt,0fail/error/skipped. Bốn instrumentation test compile chưa chạy.
+Ba firmware environments build đạt. Đã backup4MB, nạp `ble_navigation_demo` vào
+COM5, hash upload verified; Serial115200 có self-test14parser PASS và quảng bá
+RideGuard-E9D4. Không có điện thoại ADB, chưa nghiệm thu Android–BLE–ESP32 ACK/
+reconnect thật. Không sửa/chạy lại BE hoặc database trong lượt này. [Runbook và log](../mobile/ble-navigation-demo.md).
+
+
 ## 2026-11-13 — Android REST MVP
 
 APK debug build và lint đạt (0 errors, 7 cảnh báo dependency mới hơn); 17 JVM fixture

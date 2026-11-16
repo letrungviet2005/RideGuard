@@ -18,7 +18,7 @@ Monorepo cho gương chiếu hậu thông minh xe máy. **Backend MVP, web quả
 
 Máy local dùng PostgreSQL Windows tại **127.0.0.1:5433**, BE **8080**, web **5173**. Không cần Docker cho môi trường này. Secret trong file riêng bị gitignore, không có mật khẩu đăng nhập mặc định. Hướng dẫn chạy không cam kết các dịch vụ hiện đang hoạt động.
 
-**Android hiện có vướng wrapper:** URL Gradle 9.7.1 không khớp checksum 8.11.1 đang ghi. Bộ build đã kiểm chứng dùng 8.11.1; xem báo cáo tiến độ trước khi build lại. Không bỏ checksum để chạy tiếp.
+**Cập nhật17/11:** đã khôi phục wrapper Gradle8.11.1 đúng checksum, build/test lại đạt. Android và firmware có [demo navigation BLE](docs/mobile/ble-navigation-demo.md); xem runbook để phân biệt build với nghiệm thu thiết bị.
 
 Cảnh báo radar + IMU dự kiến xử lý local ESP32, không phụ thuộc tài khoản/Internet. Chưa có bằng chứng hệ thống gương hoàn chỉnh hoặc đánh giá an toàn. GPS navigation thuộc MVP; ghi/lưu lịch sử hành trình, OTA, payment và sharing ngoài MVP.
 

@@ -153,7 +153,7 @@ chỉ hiện login/loading; sidebar chỉ xuất hiện cho ADMIN. Mở `/device
 ## Android — terminal thứ ba
 
 Mở Android Studio → Device Manager → khởi động emulator. BE vẫn chạy bằng mục 4.
-**Trước build:** wrapper hiện trỏ Gradle 9.7.1 nhưng checksum của 8.11.1. Bộ đã build đạt là 8.11.1/AGP 8.9.2; cần đồng bộ URL/checksum theo bộ này, không bỏ checksum. Docs không tự sửa wrapper của người dùng.
+**Cập nhật17/11:** wrapper đã về Gradle8.11.1 đúng checksum; build/test/lint đạt. Không bỏ checksum. [Demo BLE chỉ đường](mobile/ble-navigation-demo.md) hoạt động độc lập backend.
 
 Sau khi giải quyết wrapper, từ gốc repository:
 

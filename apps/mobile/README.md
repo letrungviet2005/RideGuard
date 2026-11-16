@@ -1,6 +1,6 @@
 # RideGuard Android
 
-Ứng dụng người dùng Kotlin/Jetpack Compose, Material 3 xanh rừng, gọi [OpenAPI implemented](../../contracts/openapi.yaml). Cập nhật 13/11/2026.
+Ứng dụng người dùng Kotlin/Jetpack Compose, Material 3 xanh rừng, gọi [OpenAPI implemented](../../contracts/openapi.yaml). Cập nhật 17/11/2026.
 
 Đã triển khai đăng ký/đăng nhập/quên/reset/logout; hồ sơ, mật khẩu, sessions;
 danh sách/chi tiết/nickname/bind/unbind/history; config CAS và xử lý 409;
@@ -10,7 +10,7 @@ chính; form giữ qua rotation bằng ViewModel. Không có màn hình quản t
 Access token trong memory; refresh JSON mobile mã hóa AES-GCM bằng Android Keystore,
 lưu trong noBackupFilesDir. Không cookie admin web hoặc plaintext credential.
 
-**Chưa có BLE/ESP32/cảm biến/AI/GPS.** Bind là liên kết tài khoản trên server, không
+**Đã có BLE navigation demo** nhận/log/ACK trên ESP32; chưa cảm biến/AI/GPS thật hoặc BLE config. [Cách nạp và thử](../../docs/mobile/ble-navigation-demo.md). Bind là liên kết tài khoản trên server, không
 phải Bluetooth. Không gửi ACK/report; save config hiện “Đã lưu trên máy chủ — chưa
 đồng bộ với gương”. Không giả số liệu, trạng thái online, pin hay sensor OK.
 
@@ -32,7 +32,7 @@ Không truyền API property thì mặc định emulator `http://10.0.2.2:8080`.
 Đặt tham số -P có dấu chấm trong dấu nháy trên PowerShell.
 
 Gradle8.11.1, AGP8.9.2, Kotlin/Compose plugin2.1.20, JVM target17; build bằng JDK21.
-Đây là bộ đã build đạt. Hiện URL wrapper lại trỏ9.7.1 trong khi checksum của8.11.1; phải đồng bộ trước build tiếp. Debug chỉ cho HTTP tới đúng host cấu hình;
+Đây là bộ đã build đạt. Wrapper đã khôi phục URL8.11.1 khớp checksum; build được kiểm tra lại ngày17/11. Debug chỉ cho HTTP tới đúng host cấu hình;
 release bắt buộc HTTPS, mặc định api.invalid, cần endpoint/signing riêng trước phát hành.
 
 ## Tài liệu và bằng chứng

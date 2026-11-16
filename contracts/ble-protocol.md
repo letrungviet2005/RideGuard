@@ -1,6 +1,42 @@
-# BLE protocol — proposed logical v0.2, not implemented
+# BLE protocol — navigation demo v1 và thiết kế logical v0.2
 
-No active GATT service. Keep this contract separate from REST. UUIDs, pairing/link security,
+## Navigation demo v1 — 17/11/2026
+
+Đã có firmware `ble_navigation_demo` và Android client. Đây là wire format tối thiểu
+cho nhận/giải mã/log/ACK chỉ đường, không triển khai envelope logical v0.2 phía dưới.
+Không có một wire protocol navigation cũ cần giữ tương thích. Config/telemetry vẫn proposed.
+
+- Service: `b7631000-4c6f-4a90-9f78-36ebfc170001`.
+- RX: `b7631001-4c6f-4a90-9f78-36ebfc170001`, Write With Response.
+- TX: `b7631002-4c6f-4a90-9f78-36ebfc170001`, Notify, CCCD 0x2902.
+- Quảng bá service UUID; tên trong scan response `RideGuard-XXXX`, XXXX lấy từ MAC chip.
+- ASCII, mỗi write là một frame đầy đủ, tối đa 20 byte (ATT MTU mặc định 23).
+  Không newline, khoảng trắng, số âm, dấu cộng, số 0 đứng đầu, hoặc fragment/reassembly.
+- Lệnh `N,<seq>,<maneuver>,<meters>`: seq 1–65535 tăng trong kết nối;
+  maneuver L/R/S/X tương ứng LEFT/RIGHT/STRAIGHT/END; meters 0–99999; X bắt buộc 0.
+  Ví dụ `N,42,L,50`, `N,43,R,120`, `N,44,S,300`, `N,45,X,0`.
+- Thành công `A,<seq>` chỉ sau khi parse hợp lệ, cập nhật RAM và ghi `[NAV RX]`.
+  Lỗi `E,<seq>,FMT` hoặc `E,<seq>,SEQ`; seq=0 nếu không xác định được sequence.
+  Không ACK thành công cho gói lỗi. Gói >20 byte bị FMT/seq0.
+- Sequence thấp hơn hoặc cùng sequence/khác payload bị SEQ. Duplicate cùng sequence/
+  payload được ACK lại và làm mới thời điểm nhận. Không wrap sequence trong kết nối.
+- Mỗi kết nối là một phiên mới, reset sequence. Chỉ một central; không tự kết nối theo tên.
+  Android kiểm đúng service/RX/TX/CCCD; chỉ Ready sau CCCD write thành công.
+- Một lệnh đang chờ tại một thời điểm, không queue/retry tự động. Deadline ACK 5 giây
+  theo đồng hồ monotonic Android. Write callback không phải ACK; phải Notify khớp seq
+  và write thành công. ACK cũ/sai seq/malformed bị bỏ qua; timeout ngắt GATT để tránh
+  callback cũ nhập nhằng. App rời foreground/màn BLE sẽ ngắt và bỏ lệnh chờ.
+- ESP32 giữ chỉ dẫn trong RAM, TTL cố định 10 giây tính từ receipt; END, hết TTL hoặc
+  disconnect → unavailable. Disconnect quảng bá lại. Không GPS coordinates/history.
+- Chưa pairing/encryption/authentication: chỉ demo trên bo do người dùng chủ động chọn,
+  không xác minh ownership, không dùng để điều khiển phần cứng an toàn.
+- ACK navigation **không phải config ACK**, không gọi backend config ACK/report.
+
+Build/upload và bằng chứng thiết bị: [runbook demo](../docs/mobile/ble-navigation-demo.md).
+
+## Logical v0.2 — thiết kế tương lai, chưa triển khai đầy đủ
+
+Keep this contract separate from REST. Pairing/link security,
 MTU, byte order, framing and bounded payload/retry limits need approval before firmware
 writes. No ownership challenge/proof, OTA, trip history or raw cloud stream in MVP. BLE
 pairing/link security is distinct from deferred backend possession proof. Internet/login

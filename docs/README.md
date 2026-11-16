@@ -12,7 +12,7 @@
 
 - Backend: [runbook](backend/runbook.md), [PostgreSQL Windows](backend/postgresql-local.md), [troubleshooting](backend/troubleshooting.md), [seed demo](backend/demo-data.md).
 - Web: [layout, guard và phiên](frontend/authentication-layout.md), [bao phủ API](frontend/api-coverage.md).
-- Android: [setup](mobile/local-setup.md), [implementation](mobile/implementation.md), [đối chiếu API và phần còn thiếu](mobile/api-coverage-review-2026-11-13.md).
+- Android: [BLE navigation demo](mobile/ble-navigation-demo.md), [setup](mobile/local-setup.md), [implementation](mobile/implementation.md), [đối chiếu API và phần còn thiếu](mobile/api-coverage-review-2026-11-13.md).
 - Phát triển: [toolchain](development/toolchain.md), [Git workflow](development/git-workflow.md), [roadmap](roadmap.md), [đóng góp](../CONTRIBUTING.md).
 - Phần ngoài ba ứng dụng: [firmware](../firmware/README.md), [AI](../ai/README.md), [hardware](../hardware/README.md). Hợp đồng BLE vẫn là thiết kế cần kiểm chứng trên phần cứng.
 

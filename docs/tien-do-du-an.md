@@ -2,6 +2,10 @@
 
 Cập nhật **13/11/2026** từ source và bằng chứng kiểm chứng đã ghi nhận. Lần cập nhật tài liệu này không chạy lại ứng dụng, test suite hoặc truy vấn database. Đây là điểm đọc đầu tiên để tiếp tục công việc; [mục lục tài liệu](README.md) chỉ dẫn phần chuyên sâu.
 
+## Bổ sung 17/11/2026 — navigation BLE demo
+
+Đã thêm source firmware demo riêng và màn BLE trong Android hiện có, không cần BE/login/bind. Build firmware và APK đạt; 26 JVM test đạt. Firmware chỉ nhận/log/ACK navigation, chưa điều khiển HUD/cảm biến/rung, chưa Maps thật. Đã nạp COM5 (ESP32-D0WD-V3), self-test14parser PASS và log quảng bá RideGuard-E9D4; chưa có điện thoại ADB nên chưa thử ACK/reconnect qua Android. Chi tiết được ghi tại [runbook BLE](mobile/ble-navigation-demo.md); không suy ra end-to-end từ build. Wrapper đã về Gradle8.11.1 khớp checksum và build lại đạt. Các số liệu REST/web phía dưới giữ bằng chứng trước, không chạy lại trong nhiệm vụ BLE.
+
 ## 1. Hiện trạng ba ứng dụng
 
 **Backend MVP đã có nghiệp vụ và kiểm chứng PostgreSQL; web quản trị đã có UI được bảo vệ theo phiên; Android đã có ứng dụng REST người dùng, không còn chỉ là foundation.** Chưa có sản phẩm gương tích hợp cảm biến/BLE hoàn chỉnh.
@@ -36,11 +40,11 @@ Nguồn: [layout và phiên](frontend/authentication-layout.md), [kiểm chứng
 - Trong 34 operations tổng: 22 dành cho người dùng đã nối; 2 ACK/report chưa gọi do chưa có BLE thật; 7 admin không thuộc app USER; 3 health chưa tích hợp. Số endpoint không tương đương số màn hình.
 - Config hiện chỉ có brightness và vibration theo hợp đồng. Lưu config lên server chưa có nghĩa phần cứng đã áp dụng; không giả ACK, pin, telemetry hoặc trạng thái cảm biến.
 - Còn thiếu một số filter API, thông tin report/feedback/hardware trong UI và diagnostics. Dashboard đếm phần dữ liệu đã tải, không phải tổng toàn hệ thống. Chi tiết ở [đối chiếu API mobile](mobile/api-coverage-review-2026-11-13.md).
-- Chưa có BLE, điều hướng GPS, driver/cảm biến, AI hoặc cảnh báo ESP32. Bind serial là liên kết tài khoản trên server, không phải kết nối Bluetooth.
+- Đã có BLE navigation demo (xem cập nhật17/11); chưa điều hướng GPS thật, BLE config, driver/cảm biến, AI hoặc cảnh báo ESP32. Bind serial là liên kết tài khoản trên server, không phải kết nối Bluetooth.
 
 Bằng chứng: **17 JVM fixture test + 1 Kotlin HTTP smoke với BE thật đạt**; smoke có auth/profile/password/sessions/feedback/refresh/logout, chưa đủ bind/config/unbind thật. Ba instrumentation test đã compile nhưng chưa chạy. Build/lint đạt với 7 cảnh báo dependency trong lượt ghi nhận. Sau đó APK đã cài và mở thành công trên emulator; chưa có bằng chứng toàn luồng UI–BE.
 
-**Vướng hiện tại:** wrapper trên đĩa đang trỏ **Gradle 9.7.1** nhưng `distributionSha256Sum` vẫn của **8.11.1**, gây lỗi verification tải distribution. Bộ đã build đạt là Gradle 8.11.1 / AGP 8.9.2 / Kotlin 2.1.20, JDK 21, JVM target 17. Lần dọn docs này giữ nguyên thay đổi wrapper của người dùng. Cần thống nhất URL/checksum trước build tiếp, không bỏ kiểm tra checksum.
+**Vướng đã xử lý ngày17/11:** wrapper trước đó trỏ **Gradle 9.7.1** nhưng `distributionSha256Sum` vẫn của **8.11.1**, gây lỗi verification tải distribution. Bộ đã build đạt là Gradle 8.11.1 / AGP 8.9.2 / Kotlin 2.1.20, JDK 21, JVM target 17. Đã khôi phục URL8.11.1 theo checksum và build/lint/test lại đạt, không bỏ kiểm tra checksum.
 
 APK debug ở `apps/mobile/app/build/outputs/apk/debug/app-debug.apk`; BuildConfig được đọc trong lượt rà này dùng `http://10.0.2.2:8080` cho emulator. APK/hash LAN trong báo cáo ban đầu là artifact lịch sử, không suy ra hash của APK mới.
 
@@ -66,7 +70,7 @@ Chưa có phân công hoặc deadline được xác nhận. Không cộng test t
 
 ## 4. Ranh giới sản phẩm và tài liệu
 
-Firmware vẫn là khung build/driver chưa hoàn thiện; AI có công cụ chia session, chưa có model được đánh giá; phần cứng chưa có nghiệm thu tích hợp. Cảnh báo cốt lõi dự kiến chạy local ESP32, dữ liệu thiếu phải UNKNOWN/unavailable. Không tuyên bố an toàn từ test REST.
+Firmware radar vẫn là khung build/driver chưa hoàn thiện; navigation BLE demo riêng đã nạp và boot được; AI có công cụ chia session, chưa có model được đánh giá; phần cứng chưa có nghiệm thu tích hợp. Cảnh báo cốt lõi dự kiến chạy local ESP32, dữ liệu thiếu phải UNKNOWN/unavailable. Không tuyên bố an toàn từ test REST.
 
 Trips/GPS recording/upload/history/statistics, OTA, payment, sharing và BLE ownership challenge ngoài MVP. GPS navigation và lịch sử binding vẫn thuộc MVP. Xem [roadmap](roadmap.md) và [kiến trúc](architecture/system-overview.md).
 

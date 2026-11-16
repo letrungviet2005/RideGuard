@@ -2,7 +2,7 @@
 
 PowerShell từ **gốc repository**. Dùng PostgreSQL Windows local, không cần Docker.
 
-**Lưu ý hiện tại (13/11):** URL wrapper đang trỏ Gradle 9.7.1 nhưng checksum của 8.11.1. Các lệnh build dưới đây cần giải quyết cặp URL/checksum trước; bộ đã build đạt là 8.11.1/AGP 8.9.2. Không bỏ kiểm tra checksum. Xem [tiến độ](../tien-do-du-an.md).
+**Cập nhật17/11:** wrapper đã về Gradle8.11.1 đúng checksum; build/test/lint đạt. [Demo BLE không cần BE](ble-navigation-demo.md) có hướng dẫn riêng.
 
 ## 1. Chạy BE
 
