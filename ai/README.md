@@ -1,54 +1,29 @@
-# RideGuard AI research package
+# RideGuard AI — nghiên cứu trên PC
 
-Python 3.11+, independent environment; no model training/inference or accuracy claim.
-Status: session assignment **implemented**; fused risk research **proposed**; no AI REST
-inference endpoint in MVP. Trip/GPS-history features are **deferred** in the [roadmap](../docs/roadmap.md).
-Implemented preprocessing assigns whole sessions deterministically to train/validation/test
-BEFORE any windowing. For correlated sessions from the same rider/day/route, group them
-before assignment; a session hash alone does not guarantee cross-rider generalization.
+Cập nhật **19/11/2026**. Đã có pipeline causal dùng chung train/inference, model Random Forest huấn luyện trên **RideGuard_Synthetic_v1**, đánh giá theo split có sẵn và chế độ hai view trong Sensor Lab. AI **chưa chạy trên ESP32**, không thay bộ luật firmware, không có API inference backend.
 
-```sh
-python -m venv .venv
-# activate .venv, then:
-python -m pip install -e .
-python -m unittest discover -s tests -v
-python -m pip wheel --no-deps . -w dist
+- [Hướng dẫn dataset, feature, train/evaluate và hai màn hình](../docs/ai/sensor-lab.md).
+- [Model card: nhãn, schema, số đo và giới hạn](../docs/ai/model-card-synthetic-v1.md).
+- [Báo cáo PC / Qt / ESP32 thật](../docs/testing/ai-comparison-2026-11-19.md).
+
+PowerShell từ gốc repo, sau khi chuẩn bị Python 3.11+ và dataset tại `data/RideGuard_Synthetic_v1`:
+
+```powershell
+# Tạo ai/.venv nếu chưa có; giữ môi trường riêng với simulator:
+python -m venv ai/.venv
+& ai/.venv/Scripts/python.exe -m pip install -r ai/requirements-training.txt
+& ai/.venv/Scripts/python.exe -X utf8 data/RideGuard_Synthetic_v1/validate.py
+& ai/.venv/Scripts/python.exe -X utf8 ai/sensor_lab.py train
 ```
 
-Build backend versions pinned in pyproject.toml; no runtime dependencies/lockfile needed.
-`preprocessing.py`, `configs/baseline.toml` and behavioral tests exist. Planned `features`,
-`training`, `evaluation`, `export` modules will be created with actual algorithms, not empty
-classes. Configuration format and input session provenance live in contracts/.
+Artifact hiện tại đã có tại `.local/ai/synthetic-v1`; lệnh train từ chối ghi đè. Đổi output bằng config mới khi tái lập, không xóa artifact đã dùng để báo cáo. Đường dẫn config tương đối từ repo, không hardcode ổ đĩa.
 
-Keep ignored data/raw, data/processed, data/labeled and data/simulated separate. Real and
-simulated provenance persists through processing, never label simulated data as hardware
-evidence. Store session/sensor/revision/clock/distance definition, label protocol and split
-manifest. Split before windows and preprocessing fit; normalization fits training only.
-Freeze test sessions, compare against rule-based baseline on the same sessions; report
-dangerous misses, false alarms, latency (single monotonic clock), RAM and model size,
-with uncertainty and operating conditions. No values have been measured yet.
+`sensor_lab.py` là entry point. Code shared ở `tools/rideguard-simulator/rideguard_sim/ml` để batch và app dùng đúng cùng extractor. `requirements-training.txt` pin dependency môi trường AI; package foundation trong `src/rideguard_ai` vẫn giữ API `session_split()` và test cũ. Hàm chia hash chỉ dành cho dữ liệu chưa có manifest, **không chia lại split dataset v1**. Có thể kiểm tra cả foundation và pipeline bằng:
 
-Features require shared definition/version, units, missingness, window boundary and numeric
-tolerance. Implement Python/C++ parity against common golden synthetic fixtures before
-deployment; no current feature extractor or model exists. Large models, personal GPS,
-sensitive logs and raw datasets must not enter Git. No inference server is needed now.
+```powershell
+& ai/.venv/Scripts/python.exe -m pytest ai/tests -q
+```
 
-## Proposed radar + IMU fusion
+Dataset, feature cache, model joblib/pickle, prediction CSV và log trong `data/`/`.local/ai/` được ignore. Code/config/docs có thể theo dõi bằng Git; không commit artifact mặc định. Chỉ load model do pipeline tin cậy tạo; không nhận pickle tùy ý.
 
-Associate radar observations with an internal target track (sensor target IDs are unverified
-hints), align IMU ego-motion over the same temporal window and construct a joint feature
-vector per target. Track sensor/clock/units/axis definition, missingness and time uncertainty;
-never assume LD2417 axis-Y distance equals LD2451 distance. Session schema records optional
-IMU provenance; a schema field does not prove the module is installed or time-aligned.
-
-Features relate approach side/motion to ego yaw/lateral movement where sensors actually
-support those measurements. IMU does not know future turn intent; same-side motion alone
-does not establish intersecting trajectories or collision. Missing/invalid/unreliably aligned
-inputs produce UNKNOWN. Do not describe two independent radar/IMU models without a fusion step.
-
-Compare a rule-based baseline with a lightweight ML candidate using identical fused inputs
-and session splits. Separately label/evaluate direction-change conflicts versus straight-line
-rear-approach risk; product warning policies for both scenarios are pending approval, not
-implemented features. No accuracy or safe threshold claimed. Measure dangerous misses, false
-alarms, latency on one clock, RAM/model size; share Python/ESP32 feature definitions/version,
-window semantics and golden parity fixtures before deployment. No GPS history is required.
+Model dùng cửa sổ 1 giây, bước 50 ms, radar + IMU quá khứ, giữ split 80/20/20 theo nhóm tham số. Test macro-F1 0,9013, recall HIGH 0,6804 chỉ mô tả dữ liệu tổng hợp; còn bỏ lỡ và cảnh báo sai. Chưa có dữ liệu thực đồng bộ/nhãn chuyên gia, hiệu chuẩn xác suất, đo an toàn thực địa hoặc triển khai model lên firmware. GPS/trip history không được đưa vào pipeline.

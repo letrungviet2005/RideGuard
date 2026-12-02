@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rideguard-ai"
 version = "0.1.0"
-description = "Session-safe data preparation foundation for RideGuard; no trained model"
+description = "RideGuard research foundation; Sensor Lab PC training uses requirements-training.txt"
 requires-python = ">=3.11"
 dependencies = []
 

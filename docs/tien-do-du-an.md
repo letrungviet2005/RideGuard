@@ -4,7 +4,19 @@ Cập nhật **13/11/2026** từ source và bằng chứng kiểm chứng đã g
 
 ## Bổ sung 17/11/2026 — navigation BLE demo
 
+> Cập nhật mới hơn **19/11/2026**: Sensor Lab đã có model AI PC, hai view dùng chung stream và replay CSV trên ESP32 thật. Xem phần bổ sung ngay dưới; các số liệu BE/web/mobile ở tài liệu này vẫn là lịch sử riêng, không chạy lại trong lượt AI.
+
 Đã thêm source firmware demo riêng và màn BLE trong Android hiện có, không cần BE/login/bind. Build firmware và APK đạt; 26 JVM test đạt. Firmware chỉ nhận/log/ACK navigation, chưa điều khiển HUD/cảm biến/rung, chưa Maps thật. Đã nạp COM5 (ESP32-D0WD-V3), self-test14parser PASS và log quảng bá RideGuard-E9D4; chưa có điện thoại ADB nên chưa thử ACK/reconnect qua Android. Chi tiết được ghi tại [runbook BLE](mobile/ble-navigation-demo.md); không suy ra end-to-end từ build. Wrapper đã về Gradle8.11.1 khớp checksum và build lại đạt. Các số liệu REST/web phía dưới giữ bằng chứng trước, không chạy lại trong nhiệm vụ BLE.
+
+## Bổ sung 19/11/2026 — Sensor Lab và AI trên PC
+
+Lượt tiếp theo cùng ngày đã thêm [timeline/đối chiếu nhãn](ai/so-sanh-timeline.md) và [nghiệm thu đủ 20 phiên test trên ESP32](testing/timeline-comparison-2026-11-19.md), giữ nguyên model/luật. 141 test simulator +20 test AI/reporting đạt; 110.800 sự kiện/9.674 RESULT, parser 0. Trên 15.770 mốc×bên chung hợp lệ, AI bỏ sót HIGH 132 so với ESP32 213, nhưng báo HIGH nhầm 29 so với 1. Chưa đủ bằng chứng AI tốt hơn tổng thể; đây là dữ liệu tổng hợp, không phải nghiệm thu cảm biến/sản phẩm an toàn. Các số event/offline của lượt train bên dưới giữ phạm vi riêng.
+
+Đã validate RideGuard_Synthetic_v1 (120 phiên), giữ split 80/20/20 theo nhóm tham số, train 7 cấu hình và đóng băng Random Forest trước test. Test macro-F1 **0,9013**, HIGH recall **0,6804**; bắt 6/8 đợt nhưng có 8 đợt HIGH sai trên dữ liệu tổng hợp. Có 136 test simulator và 15 test AI/foundation đạt. Đây chưa là bằng chứng an toàn thực địa.
+
+Sensor Lab có chọn dataset session, hai view Bộ luật ESP32/AI PC, Pause/Resume và xem lại đồng bộ sau STOP; worker AI riêng, một stream chuẩn hóa, không lấy labels/oracle làm đầu vào. Replay RG10_03 trên COM5/921600 ở 0,5× đủ 4.800 IMU và 740 frame radar; Qt offscreen +worker xác nhận 5.540 sự kiện/hash chung, bo parser 0. Có thêm lượt dropout giữ rỗng khác mất khung. Không nạp firmware trong lượt này; chưa xác minh binary flash hoặc nghiệm thu GUI native thao tác tay/cảm biến thật. Model không ở ESP32.
+
+Điểm tiếp tục: [hướng dẫn AI/hai view](ai/sensor-lab.md), [model card](ai/model-card-synthetic-v1.md), [báo cáo PC/Qt/bo](testing/ai-comparison-2026-11-19.md). Dataset/model/log nằm ngoài Git; code/config/docs có thể theo dõi. Chưa tuning tiếp sau khi xem test; cần dữ liệu thực đồng bộ, nhãn độc lập và holdout mới.
 
 ## 1. Hiện trạng ba ứng dụng
 
@@ -70,7 +82,7 @@ Chưa có phân công hoặc deadline được xác nhận. Không cộng test t
 
 ## 4. Ranh giới sản phẩm và tài liệu
 
-Firmware radar vẫn là khung build/driver chưa hoàn thiện; navigation BLE demo riêng đã nạp và boot được; AI có công cụ chia session, chưa có model được đánh giá; phần cứng chưa có nghiệm thu tích hợp. Cảnh báo cốt lõi dự kiến chạy local ESP32, dữ liệu thiếu phải UNKNOWN/unavailable. Không tuyên bố an toàn từ test REST.
+Navigation BLE demo riêng đã nạp và boot được; Sensor Lab có firmware xử lý cảnh báo từ dữ liệu giả lập và AI PC đã được đánh giá trên Synthetic v1 (xem bổ sung 19/11). Phần cứng/cảm biến thật chưa có nghiệm thu tích hợp; không coi replay CSV là đọc cảm biến thật hoặc model đã chạy trên ESP32. Cảnh báo cốt lõi dự kiến chạy local ESP32, dữ liệu thiếu phải UNKNOWN/unavailable. Không tuyên bố an toàn từ test REST/AI tổng hợp.
 
 Trips/GPS recording/upload/history/statistics, OTA, payment, sharing và BLE ownership challenge ngoài MVP. GPS navigation và lịch sử binding vẫn thuộc MVP. Xem [roadmap](roadmap.md) và [kiến trúc](architecture/system-overview.md).
 

@@ -17,6 +17,12 @@ local.properties
 *.jks
 *.keystore
 data/
+# Sensor Lab research: code/config/docs stay in Git; datasets and trained models do not.
+/data/RideGuard_Synthetic_v1/
+*.joblib
+*.pkl
+*.pickle
+/ai/artifacts/
 *.onnx
 *.tflite
 .local/

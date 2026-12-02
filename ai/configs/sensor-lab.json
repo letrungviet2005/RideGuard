@@ -1,0 +1,11 @@
+{
+  "dataset": "data/RideGuard_Synthetic_v1",
+  "artifacts": ".local/ai/synthetic-v1",
+  "seed": 20261119,
+  "window_us": 1000000,
+  "step_us": 50000,
+  "stale_us": 260000,
+  "imu_stale_us": 50000,
+  "mount_offset_m": 0.25,
+  "schema": "rg-causal-v1"
+}

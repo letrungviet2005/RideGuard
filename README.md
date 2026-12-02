@@ -12,6 +12,7 @@ Monorepo cho gương chiếu hậu thông minh xe máy. **Backend MVP, web quả
 - [apps/admin-web](apps/admin-web/README.md): React / TypeScript / Vite, quản trị và development Lab REST.
 - [apps/mobile](apps/mobile/README.md): Kotlin / Compose, tài khoản, thiết bị, cấu hình và feedback qua REST.
 - [firmware](firmware/README.md), [ai](ai/README.md), [hardware](hardware/README.md), `models/`: nền tảng thiết bị, dữ liệu và cơ khí đang phát triển.
+- [Sensor Lab](tools/HUONG-DAN.md): mô phỏng/replay CSV và [hai view Bộ luật ESP32 / AI PC](docs/ai/sensor-lab.md). Model Synthetic v1 đã train/đánh giá; chưa là AI trên ESP32 hoặc xác nhận an toàn thực địa.
 - `contracts/`: OpenAPI implemented/proposed, BLE và JSON Schemas; `infra/`: PostgreSQL Docker tùy chọn; `scripts/`: launcher/checker/seed; `docs/`: hướng dẫn và bằng chứng.
 
 ## Đọc trước khi làm tiếp

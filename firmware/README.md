@@ -13,6 +13,36 @@ Run in firmware/ using its environment. Both environments compile, but each bina
 exactly one radar decoder. Default is ld2451 for compilation only, not a hardware selection.
 Hai environment radar vẫn là foundation. Demo chỉ đường có environment riêng `ble_navigation_demo`; xem trạng thái upload trong runbook bên dưới.
 
+## Environment `sensor_logger` — ghi log radar + IMU thật
+
+```sh
+python -m platformio run -e sensor_logger
+python -m platformio device monitor -d . -e sensor_logger   # 921600 baud
+```
+
+Environment riêng, **không** thuộc giao thức `RESULT` của app mô phỏng.
+Đọc một LD2417 trên **UART2** (GPIO17 = RX2 nhận TXC của radar, GPIO16 =
+TX2) ở 115200 baud, và một BMI160 trên **I2C** (GPIO21 SDA, GPIO22 SCL,
+địa chỉ 0x68) ở 100 Hz. Mọi bản ghi được đóng dấu bằng cùng một bộ đếm
+`micros()` của ESP32 nên log radar và log IMU là một timeline.
+
+```text
+RADAR,<ms>,<frame>,<id>,<huong>,<y_m>,<v_kmh>,<goc>,<cao_toc>,<lien_ket>,<ton_tai>
+IMU,<timestamp_us>,<ax_g>,<ay_g>,<az_g>,<gx_dps>,<gy_dps>,<gz_dps>,<temperature_C>
+SCENARIO,<timestamp_us>,<start|end>
+```
+
+Khung LD2417 theo **HLK-LD2417串口协议说明V1.0.4.pdf**: `AA AA | N |
+target×N | 55 55`, mỗi target 10 byte little-endian. Khung này **khác**
+LD2412/LD2410B (`F4 F3 F2 F1` + độ dài + `F8 F7 F6 F5`).
+
+Nạp firmware này **ghi đè** chương trình đang chạy trên board; nạp lại
+`-e sensor_simulation` khi quay về dùng app mô phỏng. Logger không tự bịa
+khung cho radar phía còn thiếu và không tự quy đổi RAW.
+
+Hướng dẫn đầy đủ (nối chân, thu 4 kịch bản, đối chiếu với mô phỏng):
+[../tools/rideguard-simulator/THU-LOG-THAT.md](../tools/rideguard-simulator/THU-LOG-THAT.md).
+
 USB serial startup log only; peripheral pins are unassigned and motor/radar/TFT are never
 activated. Decoders explicitly return NotImplemented and reset output to unavailable/null;
 no fake SAFE or fabricated data. Radar metadata keeps sensor, unit-suffixed fields,

@@ -1,5 +1,29 @@
 # Verification status
 
+## 2026-11-19 — timeline và đủ 20 test session trên ESP32
+
+Giữ nguyên model/ngưỡng: 20/20 phiên test chạy đủ trên COM5/921600/0,5×,
+110.800 sự kiện, 9.674 RESULT, parser 0; hash model/feature/luật trước–sau khớp.
+Timeline ESP32/AI/labels hai bên, nút nhảy bất đồng sau STOP và tổng HIGH đã có;
+141 test simulator +20 test AI/reporting đạt. Chấm 15.770/16.400 mốc×bên chung
+có nhãn: ESP32 FN HIGH213/FP1, AI FN132/FP29. AI recall cao hơn nhưng báo nhầm
+nhiều hơn, chưa kết luận tốt hơn tổng thể. Không train/nạp firmware.
+[Báo cáo nghiệm thu](timeline-comparison-2026-11-19.md),
+[chi tiết 20 phiên](timeline-results-20-2026-11-19.md),
+[hướng dẫn timeline](../ai/so-sanh-timeline.md).
+
+## 2026-11-19 — Sensor Lab AI PC / hai view
+
+Validator dataset Synthetic v1 PASS trên 120 phiên; giữ split 80/20/20 theo parameter_group.
+Đã train 7 cấu hình, đóng băng Random Forest 48 cây trước test: validation macro-F1 0,8976,
+test 0,9013; HIGH recall test 0,6804, bắt 6/8 đợt và có 8 đợt HIGH sai.
+136 test simulator +15 test AI/foundation đạt, không failed/skipped ở lượt cuối.
+Replay đủ RG10_03 trên ESP32 ở 921600/0,5×, 5.540 sự kiện chung; Qt offscreen +worker
+cũng chạy đủ phiên, pause/resume/review, hash/count khớp, parser 0. Có thêm lượt dropout.
+Không nạp firmware, không nghiệm thu native GUI tay hoặc cảm biến thật. AI chỉ ở PC,
+không là bằng chứng an toàn sản phẩm. [Báo cáo và giới hạn](ai-comparison-2026-11-19.md),
+[hướng dẫn](../ai/sensor-lab.md), [model card](../ai/model-card-synthetic-v1.md).
+
 ## 2026-11-17 — BLE navigation demo
 
 Android build APK/debug instrumentation APK và lint đạt (0 errors,9 warnings);
